@@ -1,0 +1,36 @@
+
+config interface 'loopback'
+	option device 'lo'
+	option proto 'static'
+	list ipaddr '127.0.0.1/8'
+
+config globals 'globals'
+	option dhcp_default_duid '0004e16eda11b0fd46f5b44c8358ac29a94d'
+	option ula_prefix 'fd97:4955:f086::/48'
+	option packet_steering '1'
+
+config device
+	option name 'br-lan'
+	option type 'bridge'
+	list ports 'eth0'
+
+config interface 'lan'
+	option device 'br-lan'
+	option proto 'static'
+	list ipaddr '192.168.1.1/24'
+	option ip6assign '60'
+
+config interface 'wwan'
+	option proto 'dhcp'
+	list dns '8.8.8.8'
+	list dns '8.8.4.4'
+
+config interface 'TetherWAN'
+	option proto 'dhcp'
+	option device 'usb0'
+	option multipath 'off'
+
+config interface 'easytether'
+	option proto 'dhcp'
+	option device 'tap-easytether'
+

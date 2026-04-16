@@ -1,0 +1,8 @@
+#!/bin/sh
+
+[ "$ACTION" = "add" ] || exit 0
+
+[ "$INTERFACE" = "255/66/1" ] && {
+	/sbin/ifdown wg0
+	/sbin/ifup wg0	
+}
