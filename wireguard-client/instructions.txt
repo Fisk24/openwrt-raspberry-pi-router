@@ -1,0 +1,20 @@
+## REQUIRES PACKAGES
+wireguard-tools
+luci-proto-wireguard
+
+## REQUIRES FILES
+wireguard peer.conf configuration file.
+obtain from wireguard server 
+# Self hosted linuxserver.io/wireguard
+{config mount location}/peers/peer{number}/peer{number}.conf
+
+# Subscription VPN service
+Follow instructions on company website to obtain wireguard config
+
+## SETUP
+run wg-config.py script passing the config file as a command line argument
+This will generate the neccisary uci config commands to configure the 
+wireguard interfaces and setup appropriate firewall rules
+
+scp 99a-reset-wg-after-tether into /etc/hotplug.d/usb/
+

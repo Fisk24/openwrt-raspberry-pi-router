@@ -1,0 +1,43 @@
+## Requires packages
+kmod-usb-dwc2
+kmod-usb-gadget-serial
+
+## Requires file changes
+/boot/config.txt - at bottom of file:
+	dtoverlay=dwc2,dr_mode=peripheral
+
+/etc/inittab - at bottom of file:
+	# ttyGS0 is the name of the tty device added by serial gadget
+	ttyGS0::askfirst:/usr/libexec/login.sh
+
+/etc/modules.d/90-config-over-usb - new file:
+	dwc2
+	g_serial
+
+## Requires commands
+# REBOOT OR DO
+modprobe dwc2
+modprobe g_serial
+
+## Special Requirments
+Requires USB A-C OTG CABLE
+Connect to the raspberry pi USB-C power port
+Then the "A" side of the cable connects to PC
+
+## Verification
+# Check exists on router
+/dev/ttyGS0 
+
+# Check exists on PC
+Windows:
+	Device Manager under Ports (COM & LPT) as "USB Serial Device"
+MacOS:
+	/dev/usbmodem*
+Linux:
+	/dev/ttyUSB*
+	
+## Connect With
+Windows:
+	terraTerm 115200 baudrate
+MacOS and Linux:
+	screen {TTY DEVICE PATH LOCATED EARLIER} 115200
