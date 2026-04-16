@@ -104,11 +104,11 @@ We need to configure openwrt to use the connection as part of our WAN.
 
 so again in your ssh shell run:
 
-`uci set network.easytether=interface
-uci set network.easytether.proto='dhcp'
-uci set network.easytether.device='tap-easytether'
-uci commit network
-/etc/init.d/network restart`
+`uci set network.easytether=interface`
+`uci set network.easytether.proto='dhcp'`
+`uci set network.easytether.device='tap-easytether'`
+`uci commit network`
+`/etc/init.d/network restart`
 
 this will configure the interface. 
 and then we need to add it to our WAN firewall zone. 
