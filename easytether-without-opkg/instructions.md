@@ -1,5 +1,5 @@
-## Installing EasyTether on OpenWrt running on a RaspberryPi 5
-# First and foremost... WHY?!
+# Installing EasyTether on OpenWrt running on a RaspberryPi 5
+## First and foremost... WHY?!
 The "Default" built in USB Tethering is oftentimes gated by your data plan.
 Alot of cellular data providers will place harsh limits on the amount of data
 you can use via the normal USB Tethering connection. 
@@ -15,7 +15,7 @@ Versions of OpenWrt newer then 25 do not use opkg and have switched to apk... GR
 Heres the problem: EasyTether has not released an APK package for their 
 driver software. Only the opkg package exists. 
 
-# So what do we do then?
+## So what do we do then?
 Well we rip open the package and install it ourselves like a MAN.
 
 Its actually relatively straight forward thought a little time consuming. 
@@ -81,7 +81,7 @@ and copy the hotplug script into it
 and last but not least, the easytether-usb binary executable
 `cp usr/bin/easytether-usb /usr/bin`
 
-# IMPORTANT
+## IMPORTANT
 We have to install some dependencies for EasyTether to work.
 `apk add kmod-tun openssl-util`
 
