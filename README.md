@@ -1,11 +1,11 @@
-## OpenWRT Raspberry Pi Router Instructions and Configs
+# OpenWRT Raspberry Pi Router Instructions and Configs
 This repository tracks the various changes and configurations 
 I've used to create a WiFi travel router using a raspberry pi 5 and OpenWrt.
 
 While not intended to be a guide, I have tried to document what I have done 
 in the clearest language possible.
 
-# So far the project includes write-ups on the following:
+## So far the project includes write-ups on the following:
 - Boilerplate Template configuration for connecting to WiFi in client mode
     > for bootstrapping Openwrt using WiFi instead of Ethernet. 
 - A basic setup for terminal access via a USB serial console connection 
